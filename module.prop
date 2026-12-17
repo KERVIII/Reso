@@ -1,0 +1,7 @@
+id=reso
+name=Reso
+version=v2.4.0
+versionCode=26
+author=KERVIII (original: sazwinters)
+description=Per-game resolution control for Android games. Yuri
+updateJson=https://raw.githubusercontent.com/KERVIII/Reso/main/update.json

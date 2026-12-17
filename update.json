@@ -1,6 +1,6 @@
 {
-"version": "v2.0",
-"versionCode": 20,
-"zipUrl": "https://github.com/KERVIII/Reso/releases/download/v2.0/Reso-v2.0.zip",
-"changelog": "https://raw.githubusercontent.com/KERVIII/Reso/main/changelog.md"
+  "version": "v2.4.0",
+  "versionCode": 26,
+  "zipUrl": "https://github.com/KERVIII/Reso/releases/download/V2.4.0/Reso_Yuri-v2_4_0.zip",
+  "changelog": "https://github.com/KERVIII/Reso/releases/tag/V2.4.0"
 }

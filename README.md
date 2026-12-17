@@ -1,42 +1,86 @@
-# Reso
+# Reso Yuri
 
-Per-game rendering downscale for rooted Android, with a WebUI built into the module.
-Fork of **Custom Game Resolutions** by **sazwinters** (https://github.com/sazwinters/Custom-Game-Resolutions-Android). Maintainer: **KERVIII**. Check the upstream repository for license terms; this fork keeps the original attribution and game tier data.
+**A per-game resolution manager for Android.**
 
-## Install
-Flash the ZIP in Magisk, KernelSU or APatch, reboot, then open **Modules → Reso → WebUI** (KernelSU/APatch) or use a Magisk WebUI host such as WebUI X. No file editing and no package names to type.
+Reso lets you customize the resolution of individual games through a built-in WebUI. Choose a game, adjust its resolution, and apply the changes without manually editing configuration files.
 
-## How it works
-Reso uses Android's Game Mode interventions, per package only:
-- `cmd game set --mode 2|3 --downscale <f> <pkg>` (Android 13+), verified with `cmd game list-configs`
-- `device_config put game_overlay <pkg> ...` (the original v1 mechanism, kept for persistence and Android 12)
-- `cmd game mode performance <pkg>` so the configured mode is the active one
+Reso is a fork of [Custom Game Resolutions Android](https://github.com/sazwinters/Custom-Game-Resolutions-Android), maintained and further developed by **KERVIII**.
 
-It never runs `wm size` or `wm density`, and never touches global display state.
+## Features
 
-## Scales
-Downscale: **0.90, 0.80, 0.70, 0.60, 0.50, 0.45, 0.40, 0.35, 0.30** (the factors Android defines).
-Upscale (experimental): **1.11, 1.25, 1.43, 1.67, 2.00**, the inverses of DOWNSCALE_90/80/70/60/50.
+- **Per-game resolution control** – Apply resolution changes to selected games instead of changing the global Android display resolution.
+- **Downscale** – Lower a game's rendering resolution to reduce its rendering workload.
+- **Upscale** – Experimental resolution adjustment mode. Compatibility and results may vary depending on the game and Android ROM.
+- **Built-in WebUI** – Manage game resolutions through a web-based interface without manually editing configuration files.
+- **App detection** – Detect installed applications, including supported system apps and applications without launcher icons.
+- **Settings management** – Configure available options through the WebUI.
+- **Responsive interface** – A mobile-friendly interface designed for easier navigation and adjustment.
 
-## Upscale (experimental, not yet verified on a device)
-Game Mode only defines downscale factors, so it cannot upscale. Reso instead tries the per-app compat framework: `am compat enable DOWNSCALE_xx <pkg>` plus `am compat enable DOWNSCALED_INVERSE <pkg>`, which inverts the compat scale so the app renders above native size and is scaled down to the screen. It only ever touches the selected package.
-- The WebUI enables Upscale only if `dumpsys platform_compat` lists `DOWNSCALED_INVERSE` on your ROM. Otherwise it stays marked unavailable and the backend refuses it.
-- Success is only reported when `dumpsys platform_compat` shows the override for that package. If it can't confirm, the UI says "written, not confirmed" and offers **System response** (raw output) so the ROM can be debugged.
-- Restart the game after applying. Restore resets every compat id it touched.
-- It uses `am compat`, not `wm size/density`, and never changes the global display.
+## How It Works
 
-## Limitations
-- **Nothing here has been run on a physical device yet.** Backend and UI were tested in a sandbox with stubbed Android commands and in headless Chromium. Upscale in particular is unproven.
-- Needs Android 12+ and a ROM that ships GameManagerService.
-- Games can opt out of downscaling in their manifest and some ROMs ignore overlays.
-- `cmd game list-configs` output differs between ROMs. Confirmation matches the number numerically (0.6 equals 0.60) in lines mentioning scaling, then falls back to `dumpsys game`.
-- Custom wallpaper import needs a WebUI host that supports file pickers. Wallpapers are stored in the WebView's IndexedDB on the device only.
+Reso applies resolution settings to individual games using its resolution management system.
 
-## Settings
-Recommended tiers (original v1 behavior, default on), apply at boot, show all apps, detailed logging. Appearance: 7 accents, 9 wallpapers + custom import, fit/position/brightness/overlay, reduced effects. Appearance is saved in the WebView and mirrored to `/data/adb/reso/ui.conf`.
+It does not intentionally change your phone's global Android display resolution.
 
-## Data and restore
-State lives in `/data/adb/reso` (`games.conf` your choices, `owned.list` what Reso wrote, `settings.conf`, `reso.log`). Restore and uninstall revert only packages in `owned.list`. A reboot-time background cleanup runs once after uninstall, then exits. No daemon runs at any time.
+The available results depend on the game, Android version, ROM behavior, and compatibility with the selected resolution mode.
 
-## Backend commands (`bin/reso.sh`)
-`info | bundle | scan | probe | pkgs all|user | state | diag <pkg> | ui-get | ui-set <prefs> | apply <pkg> downscale <f> | toggle <pkg> 0|1 | restore <pkg> | restore-all | set <key> 0|1 | boot | log [n] | clearlog`. Arguments are validated against strict patterns; output is one JSON line.
+## Requirements
+
+- Android device
+- Root access
+- A supported root environment
+- A compatible game
+
+## Installation
+
+1. Download the latest Reso release.
+2. Open your root manager.
+3. Install the Reso ZIP module.
+4. Reboot if required by the installation instructions.
+5. Open Reso and access its built-in WebUI.
+6. Select a game and configure its resolution.
+
+Always read the release notes before installing an update.
+
+## Resolution Modes
+
+### Downscale
+
+Downscale lowers the selected game's rendering resolution. This can reduce GPU workload, although actual performance and battery improvements depend on the game and device.
+
+### Upscale
+
+Upscale is an experimental mode. Its behavior depends on game compatibility and ROM implementation. Results are not guaranteed across all devices.
+
+## Compatibility
+
+Reso is designed for Android devices, but not every game or ROM handles resolution changes in the same way.
+
+Some applications may ignore the configured resolution or produce unexpected results. Compatibility should be evaluated on the target device.
+
+## Updates
+
+You can find the latest version, release notes, and downloadable ZIP packages here:
+
+- [GitHub Releases](https://github.com/KERVIII/Reso/releases)
+- [Update Information](https://raw.githubusercontent.com/KERVIII/Reso/main/update.json)
+- [Changelog](https://raw.githubusercontent.com/KERVIII/Reso/main/changelog.md)
+
+## Credits
+
+- **Original project:** [Custom Game Resolutions Android](https://github.com/sazwinters/Custom-Game-Resolutions-Android)
+- **Original developer:** [sazwinters](https://github.com/sazwinters)
+- **Fork and maintainer:** [KERVIII](https://github.com/KERVIII)
+
+Reso Yuri is independently maintained as a fork of the original project. Please refer to the original repository for its original development and licensing information.
+
+## Disclaimer
+
+Reso is provided as-is. Resolution changes may behave differently depending on your device, Android ROM, and selected game.
+
+Use experimental features at your own discretion. The developer is not responsible for unexpected behavior, game incompatibility, or issues caused by unsupported configurations.
+
+---
+
+**Reso Yuri**  
+Maintained by [KERVIII](https://github.com/KERVIII)

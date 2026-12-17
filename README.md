@@ -1,66 +1,74 @@
 # Reso Yuri
 
-**A per-game resolution manager for Android.**
+<p align="center">
+  <b>A better way to manage game resolutions on Android.</b>
+  <br>
+  Customize individual game resolutions through a simple, built-in WebUI.
+</p>
 
-Reso lets you customize the resolution of individual games through a built-in WebUI. Choose a game, adjust its resolution, and apply the changes without manually editing configuration files.
+---
 
-Reso is a fork of [Custom Game Resolutions Android](https://github.com/sazwinters/Custom-Game-Resolutions-Android), maintained and further developed by **KERVIII**.
+## Welcome to Reso Yuri!
 
-## Features
+Welcome! Reso Yuri is an Android game resolution manager designed to give you more control over how your games render.
 
-- **Per-game resolution control** – Apply resolution changes to selected games instead of changing the global Android display resolution.
-- **Downscale** – Lower a game's rendering resolution to reduce its rendering workload.
-- **Upscale** – Experimental resolution adjustment mode. Compatibility and results may vary depending on the game and Android ROM.
-- **Built-in WebUI** – Manage game resolutions through a web-based interface without manually editing configuration files.
-- **App detection** – Detect installed applications, including supported system apps and applications without launcher icons.
-- **Settings management** – Configure available options through the WebUI.
-- **Responsive interface** – A mobile-friendly interface designed for easier navigation and adjustment.
+Instead of manually editing configuration files or changing your phone's global display resolution, Reso lets you select individual games and customize their resolution directly through its built-in WebUI.
+
+Whether you're looking to lower rendering resolution or experiment with higher resolutions, Reso gives you a straightforward way to manage these settings.
+
+Reso Yuri is a fork of [Custom Game Resolutions Android](https://github.com/sazwinters/Custom-Game-Resolutions-Android), originally developed by [sazwinters](https://github.com/sazwinters) and now maintained by [KERVIII](https://github.com/KERVIII).
+
+## What Reso Offers
+
+- **Per-game resolution control** – Customize selected games without changing your global Android display resolution.
+- **Downscale** – Lower a game's rendering resolution.
+- **Upscale** – Experiment with higher rendering resolutions. Compatibility may vary.
+- **Built-in WebUI** – Manage everything through a web-based interface without manually editing configuration files.
+- **App detection** – Detect installed applications, including supported system apps and apps without launcher icons.
+- **Settings management** – Configure available options directly through the WebUI.
+- **Mobile-friendly interface** – Access and manage your settings through a responsive interface.
 
 ## How It Works
 
-Reso applies resolution settings to individual games using its resolution management system.
+Reso applies resolution settings individually to selected games.
 
-It does not intentionally change your phone's global Android display resolution.
-
-The available results depend on the game, Android version, ROM behavior, and compatibility with the selected resolution mode.
+It does not intentionally modify your phone's global Android display resolution. Actual behavior depends on your Android ROM, device, and game compatibility.
 
 ## Requirements
 
 - Android device
 - Root access
-- A supported root environment
-- A compatible game
+- Supported root environment
+- Compatible game
 
 ## Installation
 
-1. Download the latest Reso release.
+1. Download the latest release from GitHub.
 2. Open your root manager.
 3. Install the Reso ZIP module.
-4. Reboot if required by the installation instructions.
-5. Open Reso and access its built-in WebUI.
+4. Follow any installation instructions provided with the release.
+5. Open Reso and access the built-in WebUI.
 6. Select a game and configure its resolution.
-
-Always read the release notes before installing an update.
 
 ## Resolution Modes
 
 ### Downscale
 
-Downscale lowers the selected game's rendering resolution. This can reduce GPU workload, although actual performance and battery improvements depend on the game and device.
+Reduces the selected game's rendering resolution. This may help reduce GPU workload, depending on the game and device.
 
 ### Upscale
 
-Upscale is an experimental mode. Its behavior depends on game compatibility and ROM implementation. Results are not guaranteed across all devices.
+An experimental mode for higher rendering resolutions. Compatibility varies between games and Android ROMs, and results are not guaranteed.
 
 ## Compatibility
 
-Reso is designed for Android devices, but not every game or ROM handles resolution changes in the same way.
+Reso is designed for Android devices, but resolution handling is not identical across every ROM and game.
 
-Some applications may ignore the configured resolution or produce unexpected results. Compatibility should be evaluated on the target device.
+Some games may ignore resolution changes or behave differently depending on their implementation. Always test compatibility on your own device.
 
-## Updates
+## Updates & Releases
 
-You can find the latest version, release notes, and downloadable ZIP packages here:
+Get the latest version and follow project updates:
 
 - [GitHub Releases](https://github.com/KERVIII/Reso/releases)
 - [Update Information](https://raw.githubusercontent.com/KERVIII/Reso/main/update.json)
@@ -72,15 +80,18 @@ You can find the latest version, release notes, and downloadable ZIP packages he
 - **Original developer:** [sazwinters](https://github.com/sazwinters)
 - **Fork and maintainer:** [KERVIII](https://github.com/KERVIII)
 
-Reso Yuri is independently maintained as a fork of the original project. Please refer to the original repository for its original development and licensing information.
+Reso Yuri is independently maintained and developed as a fork of the original project.
 
 ## Disclaimer
 
 Reso is provided as-is. Resolution changes may behave differently depending on your device, Android ROM, and selected game.
 
-Use experimental features at your own discretion. The developer is not responsible for unexpected behavior, game incompatibility, or issues caused by unsupported configurations.
+Experimental features may not work on every device. Use them at your own discretion.
 
 ---
 
-**Reso Yuri**  
-Maintained by [KERVIII](https://github.com/KERVIII)
+<p align="center">
+  Made and maintained by <a href="https://github.com/KERVIII">KERVIII</a>
+  <br>
+  <b>Reso Yuri</b>
+</p>

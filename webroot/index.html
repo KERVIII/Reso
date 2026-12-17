@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-accent="ice">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Reso</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"><div id="bgimg"></div></div>
+<div id="app">
+
+  <main class="page on" id="p-home" aria-label="Home">
+    <header class="top"><div class="row1"><h1>Reso<small class="num" id="h-ver"></small></h1><span class="pill" id="conn"><i></i><span>Connecting</span></span></div></header>
+    <div class="wrap">
+      <div class="card banner" id="h-err" hidden></div>
+      <div class="card hero press" id="h-hero" role="button" tabindex="0" aria-label="Open games">
+        <div class="big num"><span id="h-active">–</span><small>active</small></div>
+        <div class="meter" id="h-meter" aria-hidden="true"></div>
+        <div class="sub num" id="h-hero-sub">Reading games…</div>
+      </div>
+      <div class="card" id="h-sys">
+        <div class="row"><span class="k">Module</span><span class="v" id="s-mod">–</span></div>
+        <div class="row"><span class="k">Root</span><span class="v" id="s-root">–</span></div>
+        <div class="row"><span class="k">Android</span><span class="v" id="s-and">–</span></div>
+        <div class="row"><span class="k">Game service</span><span class="v" id="s-gs">–</span></div>
+        <div class="row"><span class="k">Screen</span><span class="v num" id="s-scr">–</span></div>
+        <div class="row"><span class="k">Upscale</span><span class="v" id="s-up">–</span></div>
+      </div>
+      <div class="card" id="h-activecard" hidden>
+        <div class="sub" style="margin-bottom:10px">Changed by Reso</div>
+        <div class="chips" id="h-chips"></div>
+      </div>
+    </div>
+  </main>
+
+  <main class="page" id="p-games" aria-label="Games">
+    <header class="top">
+      <div class="row1"><h1>Games</h1><span class="sub num" id="g-count" style="text-align:right;line-height:1.25"></span><button class="icbtn" id="b-rescan" type="button" aria-label="Rescan apps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search games or packages" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search games">
+        <button id="q-x" type="button" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tab on" data-f="all" role="tab">All</button>
+        <button class="tab" data-f="active" role="tab">Active</button>
+        <button class="tab" data-f="off" role="tab">Off</button>
+      </div>
+      <div class="prog" id="g-load" role="progressbar" aria-label="App scan" aria-valuemin="0" aria-valuemax="100"><div class="prog-in"><div class="prog-t"><span id="g-phase" aria-live="polite"></span><span class="num" id="g-num"></span></div><div class="prog-track"><i id="g-bar2"></i></div></div></div>
+    </header>
+    <div class="ptr" id="g-pull" aria-hidden="true"><i></i></div>
+    <div class="wrap"><div class="banner2" id="g-banner" role="status" hidden></div><div class="list" id="list"></div></div>
+  </main>
+
+  <main class="page" id="p-settings" aria-label="Settings">
+    <header class="top"><div class="row1"><h1>Settings</h1></div></header>
+    <div class="wrap">
+      <div class="sec">Behavior</div>
+      <div class="card">
+        <div class="set"><div class="t">Recommended tiers<div class="d">Apply the built-in 0.60 / 0.70 / 0.80 tiers to detected games you haven't set yourself.</div></div><button class="sw" role="switch" data-k="recommended" aria-label="Recommended tiers"></button></div>
+        <div class="set"><div class="t">Apply at boot<div class="d">Re-apply saved settings after every restart.</div></div><button class="sw" role="switch" data-k="boot" aria-label="Apply at boot"></button></div>
+        <div class="set"><div class="t">Show all apps<div class="d">List every installed app, including system apps, not just detected games.</div></div><button class="sw" role="switch" data-k="all_apps" aria-label="Show all apps"></button></div>
+        <div class="set"><div class="t">Detailed logging<div class="d">Record each apply and restore. Errors are always logged.</div></div><button class="sw" role="switch" data-k="logging" aria-label="Detailed logging"></button></div>
+      </div>
+
+      <div class="sec">Accent</div>
+      <div class="card"><div class="accents" id="accents" role="group" aria-label="Accent color"></div></div>
+
+      <div class="sec">Background</div>
+      <div class="card">
+        <div class="gallery" id="gallery" role="group" aria-label="Wallpapers"></div>
+        <div class="wpname" id="wpname"></div>
+        <input type="file" id="wpfile" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="hint">Custom wallpapers stay on this device. If the picker doesn't open, your WebUI host doesn't support file picking.</div>
+        <div class="bgcontrols">
+          <div class="seg" id="seg-fit" data-pref="fit" style="--n:2"><button data-v="cover">Cover</button><button data-v="contain">Fit</button></div>
+          <div class="seg" id="seg-pos" data-pref="pos" style="--n:3"><button data-v="top">Top</button><button data-v="center">Center</button><button data-v="bottom">Bottom</button></div>
+          <div class="slide"><label for="r-bri">Brightness</label><output id="o-bri" class="num"></output><input class="range" id="r-bri" type="range" min="40" max="120" step="5"></div>
+          <div class="slide"><label for="r-ov">Overlay</label><output id="o-ov" class="num"></output><input class="range" id="r-ov" type="range" min="0" max="90" step="5"></div>
+          <button class="btn" id="b-bgreset">Reset background</button>
+        </div>
+      </div>
+
+      <div class="sec">Effects</div>
+      <div class="card"><div class="set" style="padding:0"><div class="t">Reduced effects<div class="d">Turns off blur. Recommended on older devices.</div></div><button class="sw" role="switch" data-ui="lite" aria-label="Reduced effects"></button></div></div>
+
+      <div class="sec">Diagnostics</div>
+      <div class="card">
+        <button class="link" id="b-log"><span class="t">View log<div class="d">Recent module activity</div></span></button>
+        <button class="link" id="b-copy"><span class="t">Copy diagnostics<div class="d">Versions, device, service status, recent errors</div></span></button>
+        <button class="link" id="b-clear"><span class="t">Clear log</span></button>
+      </div>
+
+      <div class="sec">Restore</div>
+      <div class="card">
+        <p class="sub" style="margin-bottom:12px">Reverts every game Reso changed and turns recommended tiers off. Your global display is never modified.</p>
+        <button class="btn danger" id="b-restoreall" style="width:100%">Restore everything</button>
+      </div>
+    </div>
+  </main>
+
+  <main class="page" id="p-about" aria-label="About">
+    <header class="top"><div class="row1"><h1>About</h1></div></header>
+    <div class="wrap">
+      <div class="card"><p>Reso changes the rendering resolution of individual games through Android's per-app mechanisms. It never changes the phone's display size or density, so the launcher, status bar and other apps stay untouched.</p></div>
+      <div class="card" id="links"></div>
+      <div class="card">
+        <div class="row" style="min-height:0"><span class="k">Updates</span><span class="v" id="u-res">Not checked</span></div>
+        <button class="btn" id="b-update" style="width:100%;margin-top:12px"><span class="spin"></span><span class="lbl">Check for updates</span></button>
+      </div>
+      <div class="card credit">Original project: Custom Game Resolutions<br>Original developer: sazwinters<br>Current maintainer: KERVIII<br><br>Reso is a fork and keeps the original attribution. The built-in game tiers come from the original project. See the repository for license terms.</div>
+    </div>
+  </main>
+</div>
+
+<nav aria-label="Primary">
+  <button data-go="home" aria-current="page" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button data-go="games" aria-label="Games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5M15.5 11h.01M18 13.5h.01"/></svg><span>Games</span></button>
+  <button data-go="settings" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button>
+  <button data-go="about" aria-label="About"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About</span></button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet g3 split" id="sheet" role="dialog" aria-modal="true" aria-label="Game settings">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh-scroll">
+    <div class="sh-head"><div class="ico" id="g-ico"></div><div style="min-width:0"><div class="nm" id="g-name"></div><div class="pk" id="g-pkg"></div></div></div>
+    <div class="seg" id="seg" role="tablist" style="--n:2">
+      <button role="tab" data-m="downscale" aria-selected="true">Downscale</button>
+      <button role="tab" data-m="upscale" aria-selected="false">Upscale <small id="up-tag"></small></button>
+    </div>
+    <div id="g-body">
+      <div class="pick">
+        <div class="vs" id="vs" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Resolution scale">
+          <div class="vs-track"><div class="vs-fill" id="vs-fill"></div></div>
+          <div class="vs-ticks" id="vs-ticks"></div>
+          <div class="vs-thumb" id="vs-thumb"><i></i></div>
+          <div class="vs-val num" id="vs-val"></div>
+        </div>
+        <div class="finder">
+          <div class="frame" id="g-frame"><u id="g-nat"></u><b id="g-ren"></b></div>
+          <div class="legend"><span class="n">Native</span><span class="r">Renders at</span></div>
+          <div class="res num" id="g-res"></div>
+        </div>
+      </div>
+      <div class="steps" id="g-steps" role="group" aria-label="Quick scale"></div>
+    </div>
+    <div class="note" id="g-note" hidden></div>
+    <div class="set" id="g-enrow" hidden style="padding-bottom:0"><div class="t">Enabled<div class="d">Off restores the original behavior and keeps your scale.</div></div><button class="sw" role="switch" id="g-en" aria-label="Enabled"></button></div>
+  </div>
+  <div class="sh-foot">
+    <div class="bar" id="g-bar" style="margin-top:0"></div>
+    <div class="status" id="g-status"><i></i><span></span><button class="b" id="g-diag" hidden>System response</button></div>
+    <!-- From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/tiny-chipmunk-51
+         MIT License, Copyright (c) Nawsome -->
+    <div class="uvb" style="margin-top:10px">
+      <button id="g-restore" type="button"><span></span><p data-title="Restore" data-text="Restore" data-start="Restoring…"></p></button>
+      <button id="g-apply" type="button"><span></span><p data-title="Apply" data-text="Apply now" data-start="Applying…"></p></button>
+    </div>
+  </div>
+</section>
+<section class="sheet g3" id="msheet" role="dialog" aria-modal="true" aria-label="Details"><div class="grab"></div><h2 id="m-title"></h2><pre class="log" id="m-body"></pre></section>
+<div class="scrim" id="dscrim"></div>
+<section class="dialog g3" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="d-title"><h2 id="d-title"></h2><p id="d-msg"></p>
+  <div class="actions"><button class="btn" id="d-no">Cancel</button><button class="btn primary" id="d-yes">Confirm</button></div></section>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="games.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
